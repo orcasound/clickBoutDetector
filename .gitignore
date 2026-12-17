@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LibreOffice / office lock files
+.~lock.*#
+
+# Generated outputs
+bouts/*.csv
+bouts/*.pkl
+!bouts/.gitkeep
+
+# Large binary / audio data (exclude by default; checked-in small test files are tracked explicitly)
+*.aup3
+catalogfiles/
