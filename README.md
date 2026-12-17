@@ -14,7 +14,7 @@ annotation_code/
   detectAndClassifyBoutsOfClickTrains.py  Main scanner (entry point)
   scanPickledBouts.py                   Inspect a saved pickle of bouts
 clickFiles/                             Sample input WAVs (small examples)
-bouts/                                  Generated CSV + pickle outputs
+bouts/                                  Generated outputs: CSV, pickle, and per-wav Audacity label files
 LICENSE                                 CC0 1.0 Universal
 ```
 
@@ -94,6 +94,33 @@ clickFreqsAve, freqs std, clickPeaksAve, peaks std, dataSource
 ```
 
 `ICI Q` is `ICI_ave / ICI_std` — a tightness-of-rhythm measure.
+
+## Audacity label format
+
+For each input wav, the scanner writes `bouts/<wav-basename>.labels.txt` — a plain Audacity label track with one row per detected train:
+
+```
+<start_seconds>	<end_seconds>	<class>
+```
+
+Columns are tab-separated; times are in seconds from the start of the wav; the class is one of `buzz`, `fast_clicks`, `slow_clicks`, `very_slow_clicks`. Example (first few lines of `HB_ClicksCopied.labels.txt`):
+
+```
+2.011723	2.077324	buzz
+2.259002	2.391791	buzz
+24.489615	24.775941	buzz
+30.723152	37.077007	very_slow_clicks
+34.276576	43.868844	slow_clicks
+```
+
+Rows are sorted by start time. Two labels may overlap when trains overlap — they end up as one `Bout` in the pickle but remain distinct regions in the label track.
+
+To view in Audacity:
+
+1. Open the matching wav: **File → Open…** → pick e.g. `clickFiles/HB_ClicksCopied.wav`
+2. Import the labels: **File → Import → Labels…** → pick `bouts/HB_ClicksCopied.labels.txt`
+
+Each train shows up as a labelled region on a new label track above the waveform; clicking a region seeks the playhead to its start time.
 
 ## License
 
