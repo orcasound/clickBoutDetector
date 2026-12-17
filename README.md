@@ -39,6 +39,7 @@ By default the scanner reads every `*.wav` under `clickFiles/` and writes output
 
 - `bouts/bouts_<wav>_S_threshold_<T>.csv` — one row per train, grouped under their parent bout
 - `bouts/bouts_<first-wav>__<last-wav>.pkl` — pickled `Bout` objects
+- `bouts/<wav-basename>.labels.txt` — one Audacity label track per wav. Import into Audacity with **File → Import → Labels…**, then each train becomes a labelled region tagged `buzz` / `fast_clicks` / `slow_clicks` / `very_slow_clicks`.
 
 To inspect a pickle:
 

@@ -37,6 +37,7 @@ Thumbs.db
 # Generated outputs
 bouts/*.csv
 bouts/*.pkl
+bouts/*.labels.txt
 !bouts/.gitkeep
 
 # Large binary / audio data (exclude by default; checked-in small test files are tracked explicitly)

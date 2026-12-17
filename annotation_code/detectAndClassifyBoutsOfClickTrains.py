@@ -322,6 +322,19 @@ for wav in wav_files:
         csvFile.close()
 
         print(f"Wrote {len(completed_trains)} bouts into file {boutFile}")
+
+        # Write Audacity label track (one row per train: start<TAB>end<TAB>class)
+        wavBasename = os.path.splitext(os.path.basename(wav))[0]
+        labelFile = os.path.join(_REPO_ROOT, "bouts", "{}.labels.txt".format(wavBasename))
+        labels = []
+        for bout in boutList:
+            for train in bout.trainList:
+                labels.append((train.time_start, train.time_end, train.clickClass))
+        labels.sort(key=lambda row: row[0])
+        with open(labelFile, 'w') as lf:
+            for tstart, tend, label in labels:
+                lf.write("{:0.6f}\t{:0.6f}\t{}\n".format(tstart, tend, label))
+        print(f"Wrote {len(labels)} Audacity labels into file {labelFile}")
     else:
         print("!!!!!!!!!!!!! NO BOUTS FOUND IN ", wav)
 
