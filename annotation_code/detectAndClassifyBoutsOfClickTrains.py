@@ -313,7 +313,7 @@ for wav in wav_files:
 
         '''
         for bout in boutList:
-            csvFile.write(f"grouped Train: N clicks, {bout.n_clicks}, # bouts ,{len(bout.trainList)}, # echos {bout.n_echos}, start ,{bout.time_start:0.3f}, end ,{bout.time_end:0.3f}\n")
+            csvFile.write(f"grouped Train: N clicks, {bout.n_clicks}, # bouts ,{len(bout.trainList)}, # echos ,{bout.n_echos}, start ,{bout.time_start:0.3f}, end ,{bout.time_end:0.3f}\n")
             for train in bout.trainList:
                 aline = "{},{},{},{},{},{:0.3f},{:0.3f},{:0.4f},{:0.4f},{:0.2f},{},{},{},{},{}\n".\
                     format(cntr, len(train.clicks), train.n_echos, train.clickClass, train.trainIdx, train.time_start, train.time_end, train.ICI_ave, train.ICI_std, train.ICI_Q, train.freqsAve, train.freqsStd, train.peaksHtAve, train.peaksHtStd, train.wavfile)
