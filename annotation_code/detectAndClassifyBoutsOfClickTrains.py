@@ -321,7 +321,7 @@ for wav in wav_files:
                 cntr += 1
         csvFile.close()
 
-        print(f"Wrote {len(completed_trains)} bouts into file {boutFile}")
+        print(f"Wrote {len(completed_trains)} bouts into a file {boutFile}")
 
         # Write Audacity label track (one row per train: start<TAB>end<TAB>class)
         wavBasename = os.path.splitext(os.path.basename(wav))[0]
